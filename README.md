@@ -9,8 +9,6 @@ Smart-City-Infrastructure-System/
 │   ├── modules.h
 │   └── structures.h
 ├── docs/
-│   ├── Technical_Manual.pdf
-│   ├── System_Architecture.pdf
-│   └── Test_Report.pdf
+│   └── Technical_Manual.pdf
 └── screenshots/
 ```
