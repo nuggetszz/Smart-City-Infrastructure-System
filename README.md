@@ -10,5 +10,6 @@ Smart-City-Infrastructure-System/
 │   └── structures.h
 ├── docs/
 │   └── Technical_Manual.pdf
+├── run.bat
 └── screenshots/
 ```
