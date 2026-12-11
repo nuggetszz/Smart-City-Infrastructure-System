@@ -4,53 +4,49 @@
 #include <string>
 using namespace std;
 
-const int MAX_RECORDS = 50;
+const int GRID_ROWS = 4;
+const int GRID_COLS = 4;
 
-// Module 1: Road & Transportation
 struct Road {
     int id;
     string name;
-    string location;
-    int trafficLevel; // 1 (Low) to 10 (Severe)
-    string condition; // Good, Under Repair, Closed
+    string district;
+    int congestionLevel; // 1 to 10
+    string status;       // "Good", "Under Repair", "Closed"
 };
 
-// Module 2: Public Facility
 struct Facility {
     int id;
     string name;
-    string type;      // School, Hospital, Park, Evacuation Center
-    string location;
+    string type;         // "Hospital", "School", "Park", etc.
+    string district;
     int capacity;
-    string status;    // Open, Full, Closed
+    string status;       // "Open", "Full", "Closed"
 };
 
-// Module 3: Emergency Service
 struct EmergencyUnit {
     int id;
-    string unitType;  // Ambulance, Fire Truck, Police Patrol
-    string location;
-    string availability; // Available, Dispatched
-    string responseStatus;
+    string unitType;     // "Ambulance", "Fire Truck", "Police Patrol"
+    string district;
+    string status;       // "Available", "Dispatched"
+    string mission;
 };
 
-// Module 4: Utility Monitoring
 struct Utility {
     int id;
-    string type;      // Water, Electricity, Waste
-    string area;
-    string status;    // Normal, Warning, Outage
-    int usageLevel;   // Percentage 0-100
+    string utilityType;  // "Water", "Electricity", "Waste"
+    string district;
+    string status;       // "Normal", "Warning", "Critical"
+    int usagePercent;
 };
 
-// Module 5: Citizen Service Requests
 struct Request {
     int id;
     string citizenName;
-    string category;
-    string location;
-    string priority;  // Low, Medium, High
-    string status;    // Pending, In Progress, Resolved
+    string issue;
+    string district;
+    string priority;     // "Low", "Medium", "High"
+    string status;       // "Pending", "In Progress", "Resolved"
 };
 
 #endif
