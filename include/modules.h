@@ -3,52 +3,50 @@
 
 #include "structures.h"
 
-// Helper for safe integer input
-int getValidInt(string prompt, int minVal, int maxVal);
+// Input Validation Helper
+int getValidInt(const string &prompt);
 
-// Sample Data Loader
-void loadInitialData(
-    Road roads[], int &roadCount,
-    Facility facilities[], int &facilityCount,
-    EmergencyUnit units[], int &unitCount,
-    Utility utilities[], int &utilityCount,
-    Request requests[], int &requestCount
-);
+// Module 1: Road & Transportation Management
+void manageRoads(Road* &roads, int &count, int &capacity);
 
-// Module 1: Road & Transportation + Matrix + Dynamic Memory
-void roadMenu(Road roads[], int &roadCount);
-void displayRoadMatrix();
-void simulateDynamicTraffic();
+// Module 2: Public Facility Management
+void manageFacilities(Facility* &facilities, int &count, int &capacity);
 
-// Module 2: Public Facilities
-void facilityMenu(Facility facilities[], int &facilityCount);
-
-// Module 3: Emergency Services (Includes Pointer Demo)
-void emergencyMenu(EmergencyUnit units[], int &unitCount);
+// Module 3: Emergency Service Management
+void manageEmergencies(EmergencyUnit* &units, int &count, int &capacity);
 
 // Module 4: Utility Monitoring
-void utilityMenu(Utility utilities[], int &utilityCount);
+void manageUtilities(Utility* &utilities, int &count, int &capacity);
 
 // Module 5: Citizen Service Requests
-void requestMenu(Request requests[], int &requestCount);
+void manageRequests(Request* &requests, int &count, int &capacity);
 
-// Module 6: City Statistics
+// Module 6: City Statistics & 2D Zone Matrix
 void showCityStatistics(
+    const Road roads[], int roadCount,
+    const Facility facilities[], int facilityCount,
+    const EmergencyUnit units[], int unitCount,
+    const Utility utilities[], int utilityCount,
+    const Request requests[], int requestCount,
+    int cityGrid[GRID_ROWS][GRID_COLS]
+);
+
+// Module 7: Search and Sort Records
+void searchAndSortMenu(
     Road roads[], int roadCount,
     Facility facilities[], int facilityCount,
     EmergencyUnit units[], int unitCount,
+    Utility utilities[], int utilityCount,
     Request requests[], int requestCount
 );
 
-// Module 7: Search and Sort Center
-void searchAndSortMenu(Road roads[], int roadCount);
-int linearSearchRoadByID(Road roads[], int count, int targetID);
-int binarySearchRoadByID(Road roads[], int count, int targetID);
-void bubbleSortRoadsByID(Road roads[], int count);
-void selectionSortRoadsByName(Road roads[], int count);
-void insertionSortRoadsByCondition(Road roads[], int count);
-
-// Module 8: System Information & Big-O Defense Guide
-void showSystemInfo();
+// Module 8: System Information
+void showSystemInfo(
+    int roadCount, int roadCap,
+    int facilityCount, int facilityCap,
+    int unitCount, int unitCap,
+    int utilityCount, int utilityCap,
+    int requestCount, int requestCap
+);
 
 #endif
