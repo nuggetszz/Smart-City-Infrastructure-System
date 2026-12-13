@@ -5,22 +5,22 @@
 using namespace std;
 
 int main() {
-    // Dynamic array capacities and initial zero counts (no preloaded data)
+    // Dynamic array capacities
     int roadCapacity = 5, roadCount = 0;
     int facilityCapacity = 5, facilityCount = 0;
     int unitCapacity = 5, unitCount = 0;
     int utilityCapacity = 5, utilityCount = 0;
     int requestCapacity = 5, requestCount = 0;
 
-    // Allocate dynamic arrays on the heap
+    // Dynamic arrays using heap memory
     Road* roads = new Road[roadCapacity];
     Facility* facilities = new Facility[facilityCapacity];
     EmergencyUnit* units = new EmergencyUnit[unitCapacity];
     Utility* utilities = new Utility[utilityCapacity];
     Request* requests = new Request[requestCapacity];
 
-    // 2D Matrix for city districts and sectors
-    int cityGrid[GRID_ROWS][GRID_COLS] = {0};
+    // 6x4 Matrix (D1-D6 x 4 Infrastructure Sectors)
+    int cityGrid[GRID_ROWS][GRID_COLUMNS] = {0};
 
     int choice;
     do {
@@ -90,7 +90,7 @@ int main() {
         }
     } while (choice != 0);
 
-    // Free dynamically allocated heap memory and reset pointers to nullptr
+    // Free memory
     delete[] roads;
     roads = nullptr;
 
