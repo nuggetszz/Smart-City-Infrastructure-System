@@ -1,13 +1,12 @@
 #include <iostream>
 #include <iomanip>
 #include <limits>
+#include <cctype>
 #include "modules.h"
 
 using namespace std;
 
-// =========================================================
-// INPUT VALIDATION HELPER
-// =========================================================
+// INPUT VALIDATION HELPERS
 int getValidInt(const string &prompt) {
     int value;
     while (true) {
@@ -24,9 +23,32 @@ int getValidInt(const string &prompt) {
     }
 }
 
-// =========================================================
-// DYNAMIC ARRAY RESIZE HELPERS
-// =========================================================
+int getValidIntInRange(const string &prompt, int minVal, int maxVal) {
+    while (true) {
+        int value = getValidInt(prompt);
+        if (value >= minVal && value <= maxVal) {
+            return value;
+        }
+        cout << "[Error] Value must be between " << minVal << " and " << maxVal << ".\n";
+    }
+}
+
+string getValidDistrict(const string &prompt) {
+    string d;
+    while (true) {
+        cout << prompt;
+        getline(cin, d);
+        if (!d.empty()) {
+            d[0] = toupper(static_cast<unsigned char>(d[0]));
+        }
+        if (d == "D1" || d == "D2" || d == "D3" || d == "D4" || d == "D5" || d == "D6") {
+            return d;
+        }
+        cout << "[Error] Invalid district. Please enter D1, D2, D3, D4, D5, or D6.\n";
+    }
+}
+
+// DYNAMIC ARRAY RESIZE HELPER
 template <typename T>
 void resizeArray(T* &arr, int count, int &capacity) {
     int newCapacity = capacity * 2;
@@ -39,9 +61,7 @@ void resizeArray(T* &arr, int count, int &capacity) {
     capacity = newCapacity;
 }
 
-// =========================================================
-// MODULE 1: ROAD & TRANSPORTATION MANAGEMENT
-// =========================================================
+// ROAD & TRANSPORTATION MANAGEMENT
 void manageRoads(Road* &roads, int &count, int &capacity) {
     int choice;
     do {
@@ -61,10 +81,9 @@ void manageRoads(Road* &roads, int &count, int &capacity) {
             r.id = getValidInt("Enter Road ID: ");
             cout << "Enter Road Name: ";
             getline(cin, r.name);
-            cout << "Enter District (e.g., District A): ";
-            getline(cin, r.district);
-            r.congestionLevel = getValidInt("Enter Congestion Level (1-10): ");
-            cout << "Enter Status (Good / Under Repair / Closed): ";
+            r.district = getValidDistrict("Enter District (D1 to D6): ");
+            r.congestionLevel = getValidIntInRange("Enter Traffic Level (1-10): ", 1, 10);
+            cout << "Enter Status (Open / Maintenance / Closed): ";
             getline(cin, r.status);
 
             roads[count++] = r;
@@ -92,8 +111,8 @@ void manageRoads(Road* &roads, int &count, int &capacity) {
             bool found = false;
             for (int i = 0; i < count; i++) {
                 if (roads[i].id == id) {
-                    roads[i].congestionLevel = getValidInt("Enter New Congestion Level (1-10): ");
-                    cout << "Enter New Status: ";
+                    roads[i].congestionLevel = getValidIntInRange("Enter New Traffic Level (1-10): ", 1, 10);
+                    cout << "Enter New Status (Open / Maintenance / Closed): ";
                     getline(cin, roads[i].status);
                     cout << "[Success] Road updated.\n";
                     found = true;
@@ -124,9 +143,7 @@ void manageRoads(Road* &roads, int &count, int &capacity) {
     } while (choice != 0);
 }
 
-// =========================================================
-// MODULE 2: PUBLIC FACILITY MANAGEMENT
-// =========================================================
+// PUBLIC FACILITY MANAGEMENT
 void manageFacilities(Facility* &facilities, int &count, int &capacity) {
     int choice;
     do {
@@ -148,8 +165,7 @@ void manageFacilities(Facility* &facilities, int &count, int &capacity) {
             getline(cin, f.name);
             cout << "Enter Type (Hospital / School / Park): ";
             getline(cin, f.type);
-            cout << "Enter District: ";
-            getline(cin, f.district);
+            f.district = getValidDistrict("Enter District (D1 to D6): ");
             f.capacity = getValidInt("Enter Capacity: ");
             cout << "Enter Status (Open / Full / Closed): ";
             getline(cin, f.status);
@@ -211,9 +227,7 @@ void manageFacilities(Facility* &facilities, int &count, int &capacity) {
     } while (choice != 0);
 }
 
-// =========================================================
-// MODULE 3: EMERGENCY SERVICE MANAGEMENT
-// =========================================================
+// EMERGENCY SERVICE MANAGEMENT
 void manageEmergencies(EmergencyUnit* &units, int &count, int &capacity) {
     int choice;
     do {
@@ -233,8 +247,7 @@ void manageEmergencies(EmergencyUnit* &units, int &count, int &capacity) {
             u.id = getValidInt("Enter Unit ID: ");
             cout << "Enter Unit Type (Ambulance / Fire Truck / Police Patrol): ";
             getline(cin, u.unitType);
-            cout << "Enter District: ";
-            getline(cin, u.district);
+            u.district = getValidDistrict("Enter District (D1 to D6): ");
             cout << "Enter Status (Available / Dispatched): ";
             getline(cin, u.status);
             cout << "Enter Mission: ";
@@ -298,9 +311,7 @@ void manageEmergencies(EmergencyUnit* &units, int &count, int &capacity) {
     } while (choice != 0);
 }
 
-// =========================================================
-// MODULE 4: UTILITY MONITORING
-// =========================================================
+// UTILITY MONITORING
 void manageUtilities(Utility* &utilities, int &count, int &capacity) {
     int choice;
     do {
@@ -320,11 +331,10 @@ void manageUtilities(Utility* &utilities, int &count, int &capacity) {
             ut.id = getValidInt("Enter Utility ID: ");
             cout << "Enter Utility Type (Water / Electricity / Waste): ";
             getline(cin, ut.utilityType);
-            cout << "Enter District: ";
-            getline(cin, ut.district);
+            ut.district = getValidDistrict("Enter District (D1 to D6): ");
             cout << "Enter Status (Normal / Warning / Critical): ";
             getline(cin, ut.status);
-            ut.usagePercent = getValidInt("Enter Usage Percentage (0-100): ");
+            ut.usagePercent = getValidIntInRange("Enter Usage Percentage (0-100): ", 0, 100);
 
             utilities[count++] = ut;
             cout << "[Success] Utility record added.\n";
@@ -351,7 +361,7 @@ void manageUtilities(Utility* &utilities, int &count, int &capacity) {
             bool found = false;
             for (int i = 0; i < count; i++) {
                 if (utilities[i].id == id) {
-                    utilities[i].usagePercent = getValidInt("Enter New Usage Percentage (0-100): ");
+                    utilities[i].usagePercent = getValidIntInRange("Enter New Usage Percentage (0-100): ", 0, 100);
                     cout << "Enter New Status (Normal / Warning / Critical): ";
                     getline(cin, utilities[i].status);
                     cout << "[Success] Utility updated.\n";
@@ -383,9 +393,7 @@ void manageUtilities(Utility* &utilities, int &count, int &capacity) {
     } while (choice != 0);
 }
 
-// =========================================================
-// MODULE 5: CITIZEN SERVICE REQUESTS
-// =========================================================
+// CITIZEN SERVICE REQUESTS
 void manageRequests(Request* &requests, int &count, int &capacity) {
     int choice;
     do {
@@ -407,8 +415,7 @@ void manageRequests(Request* &requests, int &count, int &capacity) {
             getline(cin, req.citizenName);
             cout << "Enter Issue Description: ";
             getline(cin, req.issue);
-            cout << "Enter District: ";
-            getline(cin, req.district);
+            req.district = getValidDistrict("Enter District (D1 to D6): ");
             cout << "Enter Priority (Low / Medium / High): ";
             getline(cin, req.priority);
             req.status = "Pending";
@@ -439,7 +446,7 @@ void manageRequests(Request* &requests, int &count, int &capacity) {
             bool found = false;
             for (int i = 0; i < count; i++) {
                 if (requests[i].id == id) {
-                    cout << "Enter New Status (Pending / In Progress / Resolved): ";
+                    cout << "Enter New Status (Pending / In Progress / Done): ";
                     getline(cin, requests[i].status);
                     cout << "[Success] Request status updated.\n";
                     found = true;
@@ -470,16 +477,14 @@ void manageRequests(Request* &requests, int &count, int &capacity) {
     } while (choice != 0);
 }
 
-// =========================================================
-// MODULE 6: CITY STATISTICS & 2D ZONE MATRIX
-// =========================================================
+// CITY STATISTICS & MATRIX
 void showCityStatistics(
     const Road roads[], int roadCount,
     const Facility facilities[], int facilityCount,
     const EmergencyUnit units[], int unitCount,
     const Utility utilities[], int utilityCount,
     const Request requests[], int requestCount,
-    int cityGrid[GRID_ROWS][GRID_COLS]
+    int cityGrid[GRID_ROWS][GRID_COLUMNS]
 ) {
     cout << "\n=========================================\n";
     cout << "        [6] CITY STATISTICS REPORT       \n";
@@ -490,18 +495,20 @@ void showCityStatistics(
     cout << "Total Utility Networks      : " << utilityCount << "\n";
     cout << "Total Citizen Requests      : " << requestCount << "\n";
 
-    // Reset and populate 2D matrix based on active district records
+    // Reset and populate 6x4 matrix (D1-D6 x 4 Sectors)
     for (int r = 0; r < GRID_ROWS; r++) {
-        for (int c = 0; c < GRID_COLS; c++) {
+        for (int c = 0; c < GRID_COLUMNS; c++) {
             cityGrid[r][c] = 0;
         }
     }
 
     auto mapDistrictRow = [](const string &d) -> int {
-        if (d == "District A") return 0;
-        if (d == "District B") return 1;
-        if (d == "District C") return 2;
-        return 3; // District D / Other
+        if (d == "D1") return 0;
+        if (d == "D2") return 1;
+        if (d == "D3") return 2;
+        if (d == "D4") return 3;
+        if (d == "D5") return 4;
+        return 5; // D6
     };
 
     for (int i = 0; i < roadCount; i++)      cityGrid[mapDistrictRow(roads[i].district)][0]++;
@@ -509,27 +516,25 @@ void showCityStatistics(
     for (int i = 0; i < unitCount; i++)      cityGrid[mapDistrictRow(units[i].district)][2]++;
     for (int i = 0; i < requestCount; i++)   cityGrid[mapDistrictRow(requests[i].district)][3]++;
 
-    cout << "\n--- 2D CITY INFRASTRUCTURE MATRIX (Districts x Sectors) ---\n";
-    cout << left << setw(14) << "District"
+    cout << "\n--- 2D CITY INFRASTRUCTURE MATRIX (D1-D6 x Sectors) ---\n";
+    cout << left << setw(12) << "District"
          << setw(10) << "Roads"
          << setw(12) << "Facilities"
          << setw(10) << "Units"
          << setw(10) << "Requests" << "\n";
-    cout << string(56, '-') << "\n";
+    cout << string(54, '-') << "\n";
 
-    string districtLabels[GRID_ROWS] = {"District A", "District B", "District C", "District D"};
+    string districtLabels[GRID_ROWS] = {"D1", "D2", "D3", "D4", "D5", "D6"};
     for (int r = 0; r < GRID_ROWS; r++) {
-        cout << left << setw(14) << districtLabels[r];
-        for (int c = 0; c < GRID_COLS; c++) {
+        cout << left << setw(12) << districtLabels[r];
+        for (int c = 0; c < GRID_COLUMNS; c++) {
             cout << setw(11) << cityGrid[r][c];
         }
         cout << "\n";
     }
 }
 
-// =========================================================
-// MODULE 7: SEARCH AND SORT RECORDS
-// =========================================================
+// SEARCH AND SORT RECORDS
 void sortRoadsById(Road roads[], int count) {
     for (int i = 0; i < count - 1; i++) {
         for (int j = 0; j < count - i - 1; j++) {
@@ -580,8 +585,8 @@ void searchAndSortMenu(
     int choice;
     do {
         cout << "\n--- [7] SEARCH AND SORT RECORDS ---\n";
-        cout << "[1] Sort Roads by ID (Bubble Sort - Ascending)\n";
-        cout << "[2] Sort Roads by Congestion Level (Selection Sort - Highest First)\n";
+        cout << "[1] Sort Roads by ID (Ascending)\n";
+        cout << "[2] Sort Roads by Congestion Level (Highest First)\n";
         cout << "[3] Binary Search Road by ID\n";
         cout << "[4] Linear Search Across All Modules by District\n";
         cout << "[0] Back to Main Menu\n";
@@ -607,7 +612,7 @@ void searchAndSortMenu(
             if (roadCount == 0) {
                 cout << "No road records available to search.\n";
             } else {
-                sortRoadsById(roads, roadCount); // Ensure sorted invariant for Binary Search
+                sortRoadsById(roads, roadCount);
                 int targetId = getValidInt("Enter Road ID to search: ");
                 int idx = binarySearchRoadById(roads, roadCount, targetId);
                 if (idx != -1) {
@@ -622,9 +627,7 @@ void searchAndSortMenu(
             }
         } 
         else if (choice == 4) {
-            string district;
-            cout << "Enter District to search (e.g., District A): ";
-            getline(cin, district);
+            string district = getValidDistrict("Enter District to search (D1 to D6): ");
             int matches = 0;
 
             for (int i = 0; i < roadCount; i++) {
@@ -665,9 +668,7 @@ void searchAndSortMenu(
     } while (choice != 0);
 }
 
-// =========================================================
-// MODULE 8: SYSTEM INFORMATION
-// =========================================================
+// SYSTEM INFORMATION
 void showSystemInfo(
     int roadCount, int roadCap,
     int facilityCount, int facilityCap,
@@ -679,8 +680,8 @@ void showSystemInfo(
     cout << "         [8] SYSTEM INFORMATION          \n";
     cout << "=========================================\n";
     cout << "Project Name   : Smart City Infrastructure System\n";
-    cout << "Language       : C++ (Modular Header/Source Architecture)\n";
-    cout << "Data Structures: Structs, Pointers, Dynamic Arrays, 2D Matrix\n";
+    cout << "Language       : C++\n";
+    cout << "Data Structures: Structs, Pointers, Dynamic Arrays, 6x4 2D Matrix\n";
     cout << "Algorithms     : Linear Search, Binary Search, Bubble & Selection Sort\n\n";
     cout << "--- Dynamic Heap Memory Allocation Status ---\n";
     cout << "Roads          : " << roadCount << " / " << roadCap << " slots used\n";
